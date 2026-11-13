@@ -44,7 +44,25 @@ for recording, processing, and adding your own sound packs to KeyEcho.
 
 ## Install
 
-Download the latest build from the
+### Package managers
+
+macOS (Homebrew):
+
+```bash
+brew install --cask keyecho
+```
+
+Windows (winget):
+
+```powershell
+winget install ZacharyL2.KeyEcho
+```
+
+Windows (Microsoft Store): [KeyEcho on Microsoft Store](https://apps.microsoft.com/detail/xp89c8d1ljsjrj)
+
+### Direct downloads
+
+Download the latest installer from the
 [GitHub Releases page](https://github.com/ZacharyL2/KeyEcho/releases/latest).
 
 Supported targets:
@@ -56,6 +74,35 @@ Supported targets:
 KeyEcho needs the operating system permissions required for global keyboard
 event listening. It maps key events to local sound playback; it does not upload
 typed content.
+
+## How KeyEcho compares
+
+| App         | Platforms             | Engine                     | Open source    | Pricing                                       | Custom sound packs |
+| ----------- | --------------------- | -------------------------- | -------------- | --------------------------------------------- | ------------------ |
+| **KeyEcho** | macOS, Windows, Linux | Rust + Tauri (no Electron) | Yes (AGPL-3.0) | Free core; optional packs $3.99 or $9.99 once | Yes                |
+| Mechvibes   | Windows, macOS, Linux | Electron                   | Yes (MIT)      | Free                                          | Yes                |
+| Klack       | macOS only            | Native Swift               | No             | Paid one-time                                 | No                 |
+
+## FAQ
+
+**Does KeyEcho use Electron?**
+No. KeyEcho runs a native Rust audio engine inside Tauri. Selected sound packs
+are predecoded into shared memory buffers (`<= 10 MiB`) so key presses play
+without decoding audio on the hot path. See
+[Performance notes](docs/reference/performance.md).
+
+**Is KeyEcho free?**
+Yes. The app and its bundled sound packs are free and open source under
+AGPL-3.0. Optional Crafted Packs are $3.99 each, or $9.99 once for All Sounds
+Forever, with no subscription.
+
+**Does KeyEcho log or upload what I type?**
+No. Keyboard events stay local to trigger audio playback. KeyEcho does not
+require an account and does not send typed text anywhere.
+
+**Can I use my own keyboard recordings?**
+Yes. You can import custom sound packs from WAV/OGG recordings by following the
+[custom sounds guide](docs/guides/custom-sounds.md).
 
 ## Development
 
@@ -86,3 +133,6 @@ pnpm build         # Tauri production build
 ## License
 
 KeyEcho is released under the [AGPL-3.0 license](./LICENSE).
+
+The interface icons come from [Hugeicons Free](https://hugeicons.com) under the
+MIT license; its notice is in [src/icons.LICENSE.md](./src/icons.LICENSE.md).
